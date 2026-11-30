@@ -94,7 +94,17 @@ sudo -u www-data php wallabin.phar migrate --pre --dir=/var/www/wallabag-copy
 
 wallabin asks you to confirm that you migrate a copy. `rollback` goes back to 2.6, but only a SQLite database is restored as it was before the migration. The migrated instance stays on this test version: `update` only installs stable versions, so it moves to the stable 2.7.0 release when it's out.
 
-Before the migration, update wallabag to the latest 2.6 patch version (2.6.19 or later) with `make update`. After the migration, check your web server configuration: the built assets moved from `web/wallassets/` to `web/build/`, and `web/index.php` is the new front controller (`web/app.php` still works). See the [upgrade documentation](https://doc.wallabag.org/admin/upgrade/).
+Before the migration, update wallabag to the latest stable 2.6.x release. With a git installation, don't run `make update` alone: on an older 2.6.x version, it installs the latest stable release, 2.7 included. Run instead:
+
+```bash
+git fetch --tags
+git checkout $(git tag --list --sort=-version:refname | grep -E '^2\.6\.[0-9]+$' | head -n 1) --force
+make update
+```
+
+With a package, download the latest 2.6.x package.
+
+After the migration, check your web server configuration: the built assets moved from `web/wallassets/` to `web/build/`, and `web/index.php` is the new front controller (`web/app.php` still works). See the [upgrade documentation](https://doc.wallabag.org/admin/upgrade/).
 
 ### Kept files
 
